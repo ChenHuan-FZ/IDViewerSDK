@@ -1,0 +1,60 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 14
+VisualStudioVersion = 16.0.28701.123
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "BaseDemoConsole_VS2022", "BaseDemoConsole\BaseDemoConsole_VS2022.vcxproj", "{71CF062A-0838-4990-AA8D-0B66154E5C1F}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Grab_Callback_VS2022", "Grab_Callback\Grab_Callback_VS2022.vcxproj", "{FDF2035D-61DC-4B35-B3E5-271EAD6B772B}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ParametrizeDevice_LoadAndSave_VS2022", "ParametrizeDevice_LoadAndSave\ParametrizeDevice_LoadAndSave_VS2022.vcxproj", "{2890738A-7BD5-4222-AC5F-E9D6D8ACC6DE}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "GrabStrategies_VS2022", "GrabStrategies\GrabStrategies_VS2022.vcxproj", "{1DC45280-36D4-47B0-ABE7-D6864556603B}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ParametrizeBarcodeSettings_VS2022", "ParametrizeBarcodeSettings\ParametrizeBarcodeSettings_VS2022.vcxproj", "{1DC45280-36D4-47B0-ABE7-D6864556603B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Win32 = Debug|Win32
+		Debug|x64 = Debug|x64
+		Release|Win32 = Release|Win32
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{71CF062A-0838-4990-AA8D-0B66154E5C1F}.Debug|Win32.ActiveCfg = Debug|Win32
+		{71CF062A-0838-4990-AA8D-0B66154E5C1F}.Debug|Win32.Build.0 = Debug|Win32
+		{71CF062A-0838-4990-AA8D-0B66154E5C1F}.Debug|x64.ActiveCfg = Debug|x64
+		{71CF062A-0838-4990-AA8D-0B66154E5C1F}.Debug|x64.Build.0 = Debug|x64
+		{71CF062A-0838-4990-AA8D-0B66154E5C1F}.Release|Win32.ActiveCfg = Release|Win32
+		{71CF062A-0838-4990-AA8D-0B66154E5C1F}.Release|Win32.Build.0 = Release|Win32
+		{71CF062A-0838-4990-AA8D-0B66154E5C1F}.Release|x64.ActiveCfg = Release|x64
+		{71CF062A-0838-4990-AA8D-0B66154E5C1F}.Release|x64.Build.0 = Release|x64
+		{FDF2035D-61DC-4B35-B3E5-271EAD6B772B}.Debug|Win32.ActiveCfg = Debug|Win32
+		{FDF2035D-61DC-4B35-B3E5-271EAD6B772B}.Debug|Win32.Build.0 = Debug|Win32
+		{FDF2035D-61DC-4B35-B3E5-271EAD6B772B}.Debug|x64.ActiveCfg = Debug|x64
+		{FDF2035D-61DC-4B35-B3E5-271EAD6B772B}.Debug|x64.Build.0 = Debug|x64
+		{FDF2035D-61DC-4B35-B3E5-271EAD6B772B}.Release|Win32.ActiveCfg = Release|Win32
+		{FDF2035D-61DC-4B35-B3E5-271EAD6B772B}.Release|Win32.Build.0 = Release|Win32
+		{FDF2035D-61DC-4B35-B3E5-271EAD6B772B}.Release|x64.ActiveCfg = Release|x64
+		{FDF2035D-61DC-4B35-B3E5-271EAD6B772B}.Release|x64.Build.0 = Release|x64
+		{2890738A-7BD5-4222-AC5F-E9D6D8ACC6DE}.Debug|Win32.ActiveCfg = Debug|Win32
+		{2890738A-7BD5-4222-AC5F-E9D6D8ACC6DE}.Debug|Win32.Build.0 = Debug|Win32
+		{2890738A-7BD5-4222-AC5F-E9D6D8ACC6DE}.Debug|x64.ActiveCfg = Debug|x64
+		{2890738A-7BD5-4222-AC5F-E9D6D8ACC6DE}.Debug|x64.Build.0 = Debug|x64
+		{2890738A-7BD5-4222-AC5F-E9D6D8ACC6DE}.Release|Win32.ActiveCfg = Release|Win32
+		{2890738A-7BD5-4222-AC5F-E9D6D8ACC6DE}.Release|Win32.Build.0 = Release|Win32
+		{2890738A-7BD5-4222-AC5F-E9D6D8ACC6DE}.Release|x64.ActiveCfg = Release|x64
+		{2890738A-7BD5-4222-AC5F-E9D6D8ACC6DE}.Release|x64.Build.0 = Release|x64
+		{D822022A-7B1B-4AFA-8110-04AFC98A7321}.Debug|Win32.ActiveCfg = Debug|Win32
+		{D822022A-7B1B-4AFA-8110-04AFC98A7321}.Debug|Win32.Build.0 = Debug|Win32
+		{D822022A-7B1B-4AFA-8110-04AFC98A7321}.Debug|x64.ActiveCfg = Debug|x64
+		{D822022A-7B1B-4AFA-8110-04AFC98A7321}.Debug|x64.Build.0 = Debug|x64
+		{D822022A-7B1B-4AFA-8110-04AFC98A7321}.Release|Win32.ActiveCfg = Release|Win32
+		{D822022A-7B1B-4AFA-8110-04AFC98A7321}.Release|Win32.Build.0 = Release|Win32
+		{D822022A-7B1B-4AFA-8110-04AFC98A7321}.Release|x64.ActiveCfg = Release|x64
+		{D822022A-7B1B-4AFA-8110-04AFC98A7321}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
