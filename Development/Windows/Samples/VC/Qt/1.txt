@@ -1,0 +1,314 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://gemini.google.com",
+  "elements": [
+    {
+      "id": "ui-layer",
+      "type": "rectangle",
+      "x": 100,
+      "y": 50,
+      "width": 800,
+      "height": 200,
+      "fillStyle": "hachure",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "backgroundColor": "rgba(206, 212, 218, 0.3)",
+      "strokeColor": "#868e96"
+    },
+    {
+      "id": "logic-layer",
+      "type": "rectangle",
+      "x": 100,
+      "y": 300,
+      "width": 800,
+      "height": 250,
+      "fillStyle": "hachure",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "backgroundColor": "rgba(173, 216, 230, 0.3)",
+      "strokeColor": "#868e96"
+    },
+    {
+      "id": "hardware-layer",
+      "type": "rectangle",
+      "x": 100,
+      "y": 600,
+      "width": 800,
+      "height": 200,
+      "fillStyle": "hachure",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "backgroundColor": "rgba(212, 173, 252, 0.3)",
+      "strokeColor": "#868e96"
+    },
+    {
+      "id": "user",
+      "type": "rectangle",
+      "x": 150,
+      "y": 125,
+      "width": 150,
+      "height": 60,
+      "strokeColor": "#343a40",
+      "backgroundColor": "transparent",
+      "label": {
+        "text": "User",
+        "fontSize": 20
+      }
+    },
+    {
+      "id": "qt-widgets",
+      "type": "rectangle",
+      "x": 425,
+      "y": 125,
+      "width": 200,
+      "height": 60,
+      "strokeColor": "#343a40",
+      "backgroundColor": "transparent",
+      "label": {
+        "text": "Qt Widgets\n(Buttons, Labels)",
+        "fontSize": 20
+      }
+    },
+    {
+      "id": "base-demo",
+      "type": "rectangle",
+      "x": 400,
+      "y": 350,
+      "width": 250,
+      "height": 80,
+      "strokeColor": "#1971c2",
+      "backgroundColor": "rgba(165, 216, 255, 0.5)",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "label": {
+        "text": "BaseDemo Class\n(Application Core)",
+        "fontSize": 20,
+        "verticalAlign": "middle"
+      }
+    },
+    {
+      "id": "utils",
+      "type": "rectangle",
+      "x": 700,
+      "y": 380,
+      "width": 150,
+      "height": 50,
+      "strokeColor": "#343a40",
+      "backgroundColor": "transparent",
+      "label": {
+        "text": "Utils /\nIPConfigWidget",
+        "fontSize": 16
+      }
+    },
+    {
+      "id": "sdk",
+      "type": "rectangle",
+      "x": 425,
+      "y": 650,
+      "width": 200,
+      "height": 60,
+      "strokeColor": "#343a40",
+      "backgroundColor": "transparent",
+      "label": {
+        "text": "IDVIEWER SDK",
+        "fontSize": 20
+      }
+    },
+    {
+      "id": "camera",
+      "type": "rectangle",
+      "x": 700,
+      "y": 650,
+      "width": 150,
+      "height": 60,
+      "strokeColor": "#343a40",
+      "backgroundColor": "transparent",
+      "label": {
+        "text": "Physical Camera",
+        "fontSize": 20
+      }
+    },
+    {
+      "id": "arrow-user-widgets",
+      "type": "arrow",
+      "x": 310,
+      "y": 155,
+      "width": 105,
+      "height": 0,
+      "startBinding": {
+        "elementId": "user",
+        "focus": 0,
+        "gap": 10
+      },
+      "endBinding": {
+        "elementId": "qt-widgets",
+        "focus": 0,
+        "gap": 10
+      },
+      "label": {
+        "text": "Interacts",
+        "fontSize": 16
+      }
+    },
+    {
+      "id": "arrow-widgets-logic",
+      "type": "arrow",
+      "x": 525,
+      "y": 195,
+      "width": 0,
+      "height": 145,
+      "endArrowhead": "arrow",
+      "startBinding": {
+        "elementId": "qt-widgets"
+      },
+      "endBinding": {
+        "elementId": "base-demo"
+      },
+      "label": {
+        "text": "Signals (e.g. clicked())",
+        "fontSize": 16
+      }
+    },
+    {
+      "id": "arrow-logic-sdk",
+      "type": "arrow",
+      "x": 525,
+      "y": 440,
+      "width": 0,
+      "height": 200,
+      "endArrowhead": "arrow",
+      "startBinding": {
+        "elementId": "base-demo"
+      },
+      "endBinding": {
+        "elementId": "sdk"
+      },
+      "label": {
+        "text": "Function Calls",
+        "fontSize": 16
+      }
+    },
+    {
+      "id": "arrow-sdk-logic",
+      "type": "arrow",
+      "x": 350,
+      "y": 500,
+      "width": 0,
+      "height": 150,
+      "endArrowhead": "arrow",
+      "startBinding": {
+        "elementId": "sdk",
+        "focus": -0.5
+      },
+      "endBinding": {
+        "elementId": "base-demo",
+        "focus": -0.5
+      },
+      "points": [
+        [0, 0],
+        [-50, 75],
+        [0, 150]
+      ],
+      "strokeStyle": "dashed",
+      "label": {
+        "text": "Async Callbacks\n(resultNotify)",
+        "fontSize": 16
+      }
+    },
+    {
+      "id": "arrow-logic-widgets",
+      "type": "arrow",
+      "x": 350,
+      "y": 250,
+      "width": 0,
+      "height": 100,
+      "endArrowhead": "arrow",
+      "startBinding": {
+        "elementId": "base-demo",
+        "focus": -0.5
+      },
+      "endBinding": {
+        "elementId": "qt-widgets",
+        "focus": -0.5
+      },
+      "points": [
+        [0, 0],
+        [-50, 50],
+        [0, 100]
+      ],
+      "strokeStyle": "dashed",
+      "label": {
+        "text": "UI Updates",
+        "fontSize": 16
+      }
+    },
+    {
+      "id": "arrow-sdk-camera",
+      "type": "arrow",
+      "x": 635,
+      "y": 680,
+      "width": 55,
+      "height": 0,
+      "endArrowhead": "arrow",
+      "startBinding": {
+        "elementId": "sdk"
+      },
+      "endBinding": {
+        "elementId": "camera"
+      },
+      "label": {
+        "text": "GigE",
+        "fontSize": 16
+      }
+    },
+    {
+      "id": "ui-layer-label",
+      "type": "text",
+      "x": 120,
+      "y": 70,
+      "width": 250,
+      "height": 25,
+      "text": "User Interface Layer (Qt GUI)",
+      "fontSize": 20,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "strokeStyle": "#495057"
+    },
+    {
+      "id": "logic-layer-label",
+      "type": "text",
+      "x": 120,
+      "y": 320,
+      "width": 250,
+      "height": 25,
+      "text": "Application Logic Layer",
+      "fontSize": 20,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "strokeStyle": "#495057"
+    },
+    {
+      "id": "hardware-layer-label",
+      "type": "text",
+      "x": 120,
+      "y": 620,
+      "width": 300,
+      "height": 25,
+      "text": "Hardware Abstraction Layer",
+      "fontSize": 20,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "strokeStyle": "#495057"
+    }
+  ]
+}
