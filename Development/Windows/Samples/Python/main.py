@@ -38,7 +38,6 @@ def callback_function(device_handle, image, decode_info_handle):
                 dm_result = IDDMCodeResult()
                 dm_q_15415 = IDQualityDM15415()
 
-                # 输出四个角点坐标
                 for point_index in range(4):
                     pt = IDPoint()
                     idviewer_lib.IDCallback_GetIDResultPosition(
@@ -220,10 +219,8 @@ def main():
                     print("\t9: 设置焦距（手动）")
                     print("\ta: 自动对焦")
                     print("\tb: 获取方案")
-                    print("\tj: 添加码制")
-                    print("\tk: 删除码制")
                     print("\to: 调试")
-                    print("\tn: 设置码制算法参数")
+                    print("\tn: 设置码制算法参数(码制添加、码个数设置)")
                     print("\tp: 设置曝光、光源调节、伽马")
                     print("\tu: 设置FTP存图")
                     print("\tv: 设置增益")
@@ -301,66 +298,30 @@ def main():
                                 print(f"曝光：{exposure};增益：{gain};伽马：{gamma};聚焦位置：{focusLocation}")                                               
                         else:
                             print(f"ret:{retf1}")
-                        
-                    elif sub_choice == 'j':		
-                        print("请输入要添加的码制类型 (1:QRCODE, 2:DATAMATRIX, 3:CODE128, 4:CODE39):")
-                        codeTypeNum = int(input())
-                        codeType = IDCodeType(codeTypeNum)
-                        if codeTypeNum == 1:
-                            codeType = IDCodeType.ID_CODETYPE_QRCODE
-                        elif codeTypeNum == 2:
-                            codeType = IDCodeType.ID_CODETYPE_DATAMATRIX
-                        elif codeTypeNum == 3:
-                            codeType = IDCodeType.ID_CODETYPE_CODE128
-                        elif codeTypeNum == 4:
-                            codeType = IDCodeType.ID_CODETYPE_CODE39
-                        else:
-                            print("无效的码制类型")
-                            break;
-                        ret = idviewer_lib.IDDevice_AddCodeType(device_handle, codeType);
-                        print(f"添加码制返回值：{ret}")
-		
-                    elif sub_choice == 'k':
-                        print("请输入要删除的码制类型(1:QRCODE, 2:DATAMATRIX, 3:CODE128, 4:CODE39):：")
-                        codeTypeNum = int(input())
-                        codeType = IDCodeType(codeTypeNum)
-                        if codeTypeNum == 1:
-                            codeType = IDCodeType.ID_CODETYPE_QRCODE
-                        elif codeTypeNum == 2:
-                            codeType = IDCodeType.ID_CODETYPE_DATAMATRIX
-                        elif codeTypeNum == 3:
-                            codeType = IDCodeType.ID_CODETYPE_CODE128
-                        elif codeTypeNum == 4:
-                            codeType = IDCodeType.ID_CODETYPE_CODE39
-                        else:
-                            print("无效的码制类型")
-                            break;  
-                    
-                        ret = idviewer_lib.IDDevice_DeleteCodeType(device_handle, codeType);
-                        print(f"删除码制返回值：{ret}")
-                    
+                                            
                     elif sub_choice == 'n': # 设置码制算法参数                        
                         print(f"请选择要设置的码制类型 (1: 一维码, 2: 二维码 (QRCode), 3: 二维码 (MicroQR), 4: 二维码 (DataMatrix), 5: 堆叠码):")
                         codeTypeNum = int(input("请输入要设置的码制类型："))
-
                         codeType = IDCodeCategory();
-                
-                        if codeTypeNum == 1:
-                            codeType = IDCodeCategory.ID_CATEGORY_LINEAR_BARCODE;
+                        if codeTypeNum == 1:      
+                            codeType = IDCodeType.ID_CODETYPE_CODE128
                             barCodeParam = IDBarCodeParam();
                             barCodeParam.Type = codeType;
+                            ret = idviewer_lib.IDDevice_AddCodeType(device_handle, codeType);
+                            print(f"添加码制返回值：{ret}")
+                            codeCategoryType = IDCodeCategory.ID_CATEGORY_LINEAR_BARCODE;
                             barCodeParam.polarity = 1;
                             barCodeParam.decodeDirection = 2;
                             barCodeParam.codeNum = 2;
                             barCodeParam.decodeThreshod = 9;
-                            
                             barptr = idviewer_lib.IDCodeParam_CreateFromBarCodeParam(barCodeParam);
-                            ret = idviewer_lib.IDDevice_SetCodeCategoryParam(device_handle, codeType, barptr);
-      
+                            ret = idviewer_lib.IDDevice_SetCodeCategoryParam(device_handle, codeCategoryType, barptr);
                             print(f"设置码制算法参数返回值：{ret}")
-
                         elif codeTypeNum == 2:
-                            codeType = IDCodeCategory.ID_CATEGORY_QR_CODE;
+                            codeType = IDCodeType.ID_CODETYPE_QRCODE
+                            ret = idviewer_lib.IDDevice_AddCodeType(device_handle, codeType);
+                            print(f"添加码制返回值：{ret}")                            
+                            codeCategoryType = IDCodeCategory.ID_CATEGORY_QR_CODE;
                             qrCodeParam = IDQRCodeParam();
                             qrCodeParam.polarity = 9; 
                             qrCodeParam.sampleRate = 2; 
@@ -368,20 +329,26 @@ def main():
                             qrCodeParam.enable29158 = True;
                             qrCodeParam.codeNum = 2;
                             qrptr = idviewer_lib.IDCodeParam_CreateFromQRCodeParam(qrCodeParam);
-                            ret = idviewer_lib.IDDevice_SetCodeCategoryParam(device_handle, codeType, qrptr);
+                            ret = idviewer_lib.IDDevice_SetCodeCategoryParam(device_handle, codeCategoryType, qrptr);
                             print(f"设置码制算法参数返回值：{ret}")
                         elif codeTypeNum == 3:
-                            codeType = IDCodeCategory.ID_CATEGORY_MICROQR_CODE;
+                            codeType = IDCodeType.ID_CODETYPE_MICROQR
+                            ret = idviewer_lib.IDDevice_AddCodeType(device_handle, codeType);
+                            print(f"添加码制返回值：{ret}")                            
+                            codeCategoryType = IDCodeCategory.ID_CATEGORY_MICROQR_CODE;
                             mqrCodeParam = IDMicroQRParam();
                             mqrCodeParam.polarity = 9; 
                             mqrCodeParam.enable15415 = True;
                             mqrCodeParam.enable29158 = True;
                             mqrCodeParam.codeNum = 2;
                             mqrptr = idviewer_lib.IDCodeParam_CreateFromMicroQRParam(mqrCodeParam);
-                            ret = idviewer_lib.IDDevice_SetCodeCategoryParam(device_handle, codeType, mqrptr);
+                            ret = idviewer_lib.IDDevice_SetCodeCategoryParam(device_handle, codeCategoryType, mqrptr);
                             print(f"设置码制算法参数返回值：{ret}")
                         elif codeTypeNum == 4:
-                            codeType = IDCodeCategory.ID_CATEGORY_DATAMATRIX_CODE;
+                            codeType = IDCodeType.ID_CODETYPE_DATAMATRIX
+                            ret = idviewer_lib.IDDevice_AddCodeType(device_handle, codeType);
+                            print(f"添加码制返回值：{ret}")      
+                            codeCategoryType = IDCodeCategory.ID_CATEGORY_DATAMATRIX_CODE;
                             dmCodeParam = IDDMCodeParam();
                             dmCodeParam.polarity = 1;
                             dmCodeParam.style = -1;
@@ -389,16 +356,19 @@ def main():
                             dmCodeParam.enableSEMIT10 = True;
                             dmCodeParam.enable16022 = True;
                             dmptr = idviewer_lib.IDCodeParam_CreateFromDMCodeParam(dmCodeParam);
-                            ret = idviewer_lib.IDDevice_SetCodeCategoryParam(device_handle, codeType, dmptr);
+                            ret = idviewer_lib.IDDevice_SetCodeCategoryParam(device_handle, codeCategoryType, dmptr);
                             print(f"设置码制算法参数返回值：{ret}")
                         elif codeTypeNum == 5:
-                            codeType = IDCodeCategory.ID_CATEGORY_STACKED_BARCODE;
+                            codeType = IDCodeType.ID_CODETYPE_PDF417;
+                            ret = idviewer_lib.IDDevice_AddCodeType(device_handle, codeType);
+                            print(f"添加码制返回值：{ret}")
+                            codeCategoryType = IDCodeCategory.ID_CATEGORY_STACKED_BARCODE;
                             pdf417Param = IDPDF417CodeParam();
                             pdf417Param.pdfRows = 4;
                             pdf417Param.pdfCols = 10;
                             pdf417Param.codeNum = 2;
                             pdf417ptr = idviewer_lib.IDCodeParam_CreateFromPDF417CodeParam(pdf417Param);
-                            ret = idviewer_lib.IDDevice_SetCodeCategoryParam(device_handle, codeType, pdf417ptr);
+                            ret = idviewer_lib.IDDevice_SetCodeCategoryParam(device_handle, codeCategoryType, pdf417ptr);
                             print(f"设置码制算法参数返回值：{ret}")
                         else:
                             print(f"无效的码制类别")

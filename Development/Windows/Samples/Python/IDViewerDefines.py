@@ -17,7 +17,6 @@ except OSError as e:
 import ctypes
 from ctypes import c_void_p, c_char_p, c_int, c_long, c_uint, c_bool, c_float, c_double, POINTER, Structure, c_char, c_ubyte, c_size_t
 
-# 定义句柄类型
 IDImageHandle = c_void_p
 IDDeviceHandle = c_void_p
 IDDevicesListHandle = c_void_p
@@ -25,14 +24,12 @@ IDDecodeInfoHandel = c_void_p
 IDDecodeROIInfoHandle = c_void_p
 IDImageTypeHandel = c_void_p
 
-# 新增句柄类型
 VarPointHandle = c_void_p
 VarFlagsHandle = c_void_p
 IDVariableHandle = c_void_p
 IDCodeParamHandle = c_void_p
 IDGeneralParamHandle = c_void_p
 
-# 定义回调函数类型
 IDCallback_resultNotify = ctypes.CFUNCTYPE(None, IDDeviceHandle, IDImageHandle, IDDecodeInfoHandel)
 IDCallback_resultNotify_Image = ctypes.CFUNCTYPE(None, IDDeviceHandle, IDImageHandle)
 IDCallback_eventNotify = ctypes.CFUNCTYPE(None, IDDeviceHandle, ctypes.c_long)
@@ -99,7 +96,6 @@ ID_ERROR_INVALID_PARAM                                                          
 ID_MSG_DEVICE_CONNECTION_ESTABLISHED = 1
 ID_MSG_DEVICE_CONNECTION_CLOSED = 2
 
-# 定义枚举类型
 class IDImageType(ctypes.c_int):
     ID_IMAGE_8U = 0
     ID_IMAGE_8S = 1
@@ -1435,8 +1431,6 @@ class IDUdpConfig(Structure):
         ("port", c_int),
         ("ipAddress", c_char * 256),
     ]
-
-# 定义函数
 
 # IDImage 相关函数
 idviewer_lib.IDImage_Init.argtypes = [POINTER(IDImageHandle)]
