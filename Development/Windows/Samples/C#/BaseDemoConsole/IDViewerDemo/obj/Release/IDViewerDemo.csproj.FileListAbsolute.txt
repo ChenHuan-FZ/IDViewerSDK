@@ -1,0 +1,1 @@
+D:\WorkSpace\gitblit\IDVIEWER_SDK_CHM_TEST_MASTER\examples_project\Development\Windows\Samples\C#\BaseDemoConsole\IDViewerDemo\bin\Release\IDViewerDemo.exe.config

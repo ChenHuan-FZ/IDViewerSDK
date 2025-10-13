@@ -1,0 +1,6 @@
+D:\WorkSpace\gitblit\IDVIEWER_SDK_CHM_TEST_MASTER\examples_project\Development\Windows\Samples\C#\BaseDemoConsole\IDViewerDemo\IDViewerDemo.exe.config
+D:\WorkSpace\gitblit\IDVIEWER_SDK_CHM_TEST_MASTER\examples_project\Development\Windows\Samples\C#\BaseDemoConsole\IDViewerDemo\obj\x64\Release\IDViewerDemo.csprojResolveAssemblyReference.cache
+D:\WorkSpace\gitblit\IDVIEWER_SDK_CHM_TEST_MASTER\examples_project\Development\Windows\Samples\C#\BaseDemoConsole\IDViewerDemo\obj\x64\Release\IDViewerDemo.exe
+D:\WorkSpace\gitblit\IDVIEWER_SDK_CHM_TEST_MASTER\examples_project\Development\Windows\Samples\C#\BaseDemoConsole\IDViewerDemo\obj\x64\Release\IDViewerDemo.pdb
+D:\WorkSpace\gitblit\IDVIEWER_SDK_CHM_TEST_MASTER\examples_project\Development\Windows\Samples\C#\BaseDemoConsole\IDViewerDemo\IDViewerDemo.exe
+D:\WorkSpace\gitblit\IDVIEWER_SDK_CHM_TEST_MASTER\examples_project\Development\Windows\Samples\C#\BaseDemoConsole\IDViewerDemo\IDViewerDemo.pdb
