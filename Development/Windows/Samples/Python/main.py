@@ -9,6 +9,9 @@ import platform
 image_index = 0
 
 def callback_function(device_handle, image, decode_info_handle):
+    import pydevd
+    pydevd.settrace(suspend=True, trace_only_current_thread=False)
+
     # 获取解码信息
     c_decode_info = IDDecodeInfo()
     c_decode_info = idviewer_lib.IDCallback_GetIDDecodeInfo(decode_info_handle)
@@ -218,7 +221,7 @@ def main():
                     print("\t8: 下载方案")
                     print("\t9: 设置焦距（手动）")
                     print("\ta: 自动对焦")
-                    print("\tb: 获取方案")
+                    print("\tb: 获取图像参数")
                     print("\to: 调试")
                     print("\tn: 设置码制算法参数(码制添加、码个数设置)")
                     print("\tp: 设置曝光、光源调节、伽马")
